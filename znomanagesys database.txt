@@ -1,0 +1,27 @@
+create database znomanagesys;
+
+use znomanagesys;
+
+create table password( person char(8) not null,id char(25) not null, password char(20) not null);
+
+insert into password values("md","md","md");
+
+insert into password values("month","month",5);
+
+insert into password values("staff","staff","staff");
+
+create table settings (sett char(16) not null,onoff char(4) check (onoff IN ('on','off')));
+
+insert into settings values("daily progress","on");
+
+create table studdetail(admno int not null unique,name char(26) not null,course char(24) not null,phno bigint,age int not null,parentname char(30),dob date,school char(40),doa date,emailid char(25), address char(200),notgivenmonth int default 0,dayscoming char(100));
+
+create table progress(admno int not null,name char(26) not null,dat date,progress char(100),course char(15) not null, extra char(4) check (extra IN ('yes','no')));
+
+create table attendance(admno int not null,name char(26) not null,dat date,attendance char(2) check (attendance IN ('p','a','not given')),course char(15) not null,extra char(4) check (extra IN ('yes','no')));
+
+create table fees(admno int not null,name char(26) not null,dat date,course char(14),costgiven int not null);
+
+create table droppedstudent (admno int unique,name char(26),status char(10) check (status IN ('DROPPED','FINISHED')),droppedat date,attendance int,average int,reason char(40)  default 'null' ,course char(14) not null,phno bigint,age int not null,parentname char(16),dob date,school char(40),doa date,lastprog char(40),emailid char(25), address char(200),bendingcost int);
+
+create table codemonkeyid (admno int not null unique,name char(26) not null,id char(30) default 'notgiven',password char(20) default 'notgiven');
